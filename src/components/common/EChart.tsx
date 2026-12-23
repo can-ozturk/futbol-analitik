@@ -116,11 +116,14 @@ export function EChart({
       ...option,
     };
 
-    chart.setOption(mergedOption, {
-      notMerge,
-      replaceMerge: notMerge ? ['series'] : undefined,
-      lazyUpdate: false,
-    });
+    try {
+      chart.setOption(mergedOption, {
+        notMerge,
+        lazyUpdate: false,
+      });
+    } catch (error) {
+      console.error('ECharts setOption hatası:', error);
+    }
   }, [option, notMerge]);
 
   return (

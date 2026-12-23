@@ -371,10 +371,17 @@ export function ModelingTab({
           axisTick: { show: false },
           axisLabel: { color: '#CBD5E1', fontSize: 11.5, fontWeight: 500 },
         },
+        visualMap: {
+          show: false,
+          min: 0,
+          max: Math.max(cm.tn, cm.fp, cm.fn, cm.tp, 1),
+          inRange: {
+            color: ['#23283D', '#4F46E5'],
+          },
+        },
         series: [
           {
             type: 'heatmap',
-            universalTransition: true,
             data: cells.map((c) => ({
               ...c,
               value: [c.coord[0], c.coord[1], c.count],
