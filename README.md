@@ -16,25 +16,6 @@ npm install
 npm run dev
 ```
 
-Üretim derlemesi:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Netlify Üzerinde Yayınlama
-
-Depo `netlify.toml` ve `public/_redirects` dosyalarıyla Netlify için hazırdır:
-
-1. Projeyi GitHub deponuza gönderin.
-2. [Netlify](https://app.netlify.com/) üzerinde **Add new site → Import an existing project → GitHub** yolunu izleyin.
-3. Deponuzu seçin; `netlify.toml` ayarları otomatik algılanır:
-   - **Build command:** `npm run build`
-   - **Publish directory:** `dist`
-   - **Node version:** `22`
-4. **Deploy site** düğmesine tıklayın.
-
 ## Google Colab Veri Güncelleme
 
 `src/data/footballData.ts` dosyasındaki `DashboardDataset` sözleşmesine uygun `dashboard_data.json` çıktısını Colab üzerinden dışa aktarıp doğrudan veri modülüne bağlayarak herhangi bir arayüz bileşenini değiştirmeden tüm grafikleri güncelleyebilirsiniz.
