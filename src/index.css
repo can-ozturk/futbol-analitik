@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-canvas: #08090C;
+  --color-card: #11131A;
+  --color-card-border: #1E222E;
+  --color-card-border-hover: #2E3446;
+  --color-elevated: #151822;
+  --color-pill: #181C26;
+  --color-pill-active: #1D2238;
+  --color-indigo-accent: #6366F1;
+  --color-indigo-bright: #6E77FF;
+  --color-emerald-accent: #10B981;
+  --color-amber-accent: #F59E0B;
+  --color-coral-accent: #F43F5E;
+  --color-teal-accent: #06B6D4;
+  --color-violet-accent: #8B5CF6;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #8B949E;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --surface-canvas: #08090C;
+  --surface-card: #11131A;
+  --surface-elevated: #151822;
+  --border-subtle: #1E222E;
+  --border-hover: #2E3446;
+  --gridline-subtle: rgba(255, 255, 255, 0.05);
+}
+
+html {
+  background-color: var(--surface-canvas);
+  color: #F8FAFC;
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-color: #262C3D #08090C;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: #F8FAFC;
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232838;
+  border-radius: 9999px;
+  border: 2px solid #08090C;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #353D54;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Strictly tabular numerals for KPI figures, deltas, and tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Executive Obsidian Card */
+.obsidian-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  transition: border-color 180ms var(--ease-out-snappy), box-shadow 180ms var(--ease-out-snappy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .obsidian-card:hover {
+    border-color: var(--border-hover);
+  }
+}
+
+/* Frosted elevated glass panel (Popovers, Inspector, Sticky Bars) */
+.obsidian-glass {
+  background-color: rgba(21, 24, 34, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+/* Tactile button press feedback */
+.pressable {
+  transition: transform 150ms var(--ease-out-snappy), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Accessible focus rings */
+:where(button, a, input, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid #6366F1;
+  outline-offset: 2px;
+}
+
+/* Native dialog scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Visually hidden utility (accessible skip links & screen reader hints) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle dot-grid accent for Inspector header */
+.inspector-grid-bg {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
